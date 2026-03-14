@@ -73,9 +73,10 @@ void initialise()
     gPlatforms[1].setPosition({ leftMostX + PLATFORM_W + 60.0f, SCREEN_HEIGHT - 80.0f });
     gPlatforms[1].setPlatformType(LOSE_PLATFORM);
 
+    // hazard 2
     gPlatforms[2].setScale({ PLATFORM_W, PLATFORM_H });
     gPlatforms[2].setColliderDimensions({ PLATFORM_W, PLATFORM_H });
-    gPlatforms[2].setPosition({ leftMostX + 2 * PLATFORM_W + 120.0f, SCREEN_HEIGHT - 80.0f });
+    gPlatforms[2].setPosition({ leftMostX + 2.0f * PLATFORM_W + 120.0f, SCREEN_HEIGHT - 80.0f });
     gPlatforms[2].setPlatformType(LOSE_PLATFORM);
 
     gPlatforms[3].setScale({ PLATFORM_W, PLATFORM_H });
@@ -119,6 +120,7 @@ void update()
 
     deltaTime += gTimeAccumulator;
 
+    // fixed timestep so physics is consistent
     if (deltaTime < FIXED_TIMESTEP)
     {
         gTimeAccumulator = deltaTime;
@@ -168,7 +170,7 @@ void update()
         for (int i = 0; i < gPlatformCount; i++)
             gPlatforms[i].update(FIXED_TIMESTEP);
 
-        // bounce moving platform off walls
+        // moving platform bounces off sides
         float halfW = PLATFORM_W / 2.0f;
         Entity *moving = &gPlatforms[3];
         if (moving->getPosition().x - halfW < 50.0f ||
@@ -193,12 +195,10 @@ void render()
     for (int i = 0; i < gPlatformCount; i++)
         gPlatforms[i].render();
 
-    float barW = 120.0f;
-    float barH = 12.0f;
-    float barX = 20.0f;
-    float barY = 20.0f;
+    float barW = 120.0f, barH = 12.0f;
+    float barX = 20.0f, barY = 20.0f;
 
-    // fuel bar
+    // fuel bar (top left)
     DrawRectangle((int)barX - 2, (int)barY - 2,
                   (int)barW + 4, (int)barH + 4, DARKGRAY);
     DrawRectangle((int)barX, (int)barY,

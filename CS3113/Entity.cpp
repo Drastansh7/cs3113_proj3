@@ -103,6 +103,7 @@ void Entity::resetThrust()
     m_acceleration.x = 0.0f;
 }
 
+// aabb overlap check from lecture
 bool Entity::isColliding(const Entity *other) const
 {
     float xDist = fabs(m_position.x - other->m_position.x)
@@ -165,6 +166,7 @@ void Entity::update(float deltaTime, Entity *platforms, int platformCount,
 
         if (p->m_platformType == WIN_PLATFORM && isCollidingBottom(p))
         {
+            // landed on top of win platform
             *landedOnWin = true;
             m_movement.y = 0.0f;
             m_position.y = p->m_position.y
